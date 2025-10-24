@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Contact Manager</title>
+    <!-- You could add site-wide CSS here -->
+</head>
+<body>
+
+    <header>
+        <h1>My Website</h1>
+        <nav>
+            <a href="{% url 'front_page' %}">Home (Contacts)</a> |
+            <a href="{% url 'add_contact' %}">Add Contact</a> |
+            <a href="{% url 'score_view' %}">Scores</a>
+        </nav>
+        <hr>
+    </header>
+
+    <main>
+        <!-- This is the "content" block that your other pages will fill -->
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <hr>
+        <p>&copy; 2025 My Django Project</p>
+    </footer>
+
+</body>
+</html>

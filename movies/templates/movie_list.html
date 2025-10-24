@@ -1,0 +1,157 @@
+{% block content %}
+<style>
+    table {
+      border-collapse: collapse;
+      width: 50%;
+}
+
+    tr {
+      border-bottom: 1px solid #ddd;
+      border-: 1px solid #ddd;
+    }
+</style>
+
+<h1>Movie Database</h1>
+    <p>
+        <a href="{% url 'home_page' %}">Home Page</a>
+        &nbsp;|&nbsp;
+        <a href="{% url 'add_movie' %}">Add Movie</a>
+    </p>
+<hr>
+
+
+<!-- Searching/Sorting -->
+<h2>Search for Movie</h2>
+
+<form method="GET" action="{% url 'movie_list' %}">
+
+    <!-- Searching by Written Specification -->
+    <label for="search_name">Name:</label>
+    <input type="text" name="search_name" id="search_name" value="{{ name_query }}">
+
+    <label for="search_genre">Genre:</label>
+    <input type="text" name="search_genre" id="search_genre" value="{{ genre_query }}">
+
+    <label for="search_imdb_rating">IMDB Rating:</label>
+    <input type="text" name="search_imdb_rating" id="search_imdb_rating" value="{{ imdb_rating_query }}">
+
+    <label for="search_year">Year:</label>
+    <input type="text" name="search_year" id="search_year" value="{{ year_query }}">
+
+    <label for="search_runtime">Runtime:</label>
+    <input type="text" name="search_runtime" id="search_runtime" value="{{ runtime_query }}">
+
+    
+    <!-- Sorting -->
+    <label for="sort_by">Sort by:</label>
+    <select name="sort_by" id="sort_by">
+        <option value="name" {% if sort_by == "name" %}selected{% endif %}>
+            Name (A-Z)
+        </option>
+
+        <option value="name_descending" {% if sort_by == "name_descending" %}selected{% endif %}>
+            Name (Z-A)
+        </option>
+
+        <option value="imdb_rating_descending" {% if sort_by == "imdb_rating_descending" %}selected{% endif %}>
+            IMDB Rating (Highest)
+        </option>
+
+        <option value="imdb_rating" {% if sort_by == "imdb_rating" %}selected{% endif %}>
+            IMDB Rating (Lowest)
+        </option>
+
+        <option value="year_descending" {% if sort_by == "year_descending" %}selected{% endif %}>
+            Release Year (Newest)
+
+        <option value="year" {% if sort_by == "year" %}selected{% endif %}>
+            Release Year (Oldest)
+        </option>
+
+        </option>
+
+        <option value="runtime" {% if sort_by == "runtime" %}selected{% endif %}>
+            Runtime (Shortest)
+        </option>
+
+        <option value="runtime_descending" {% if sort_by == "runtime_descending" %}selected{% endif %}>
+            Runtime (Longest)
+        </option>
+    </select>
+    
+    <button type="submit">Search/Sort</button>
+    <!-- <a href="{% url 'movie_list' %}">
+        <button type="submit">Reset</button>
+    </a> -->
+</form>
+
+<hr>
+
+<!-- Movie List Table -->
+<table>
+    <thead>
+        <tr>
+            <th style="text-align: left;">Name</th>
+            <th style="text-align: left;">Genre</th>
+            <th style="text-align: left;">IMDB Rating</th>
+            <th style="text-align: left;">Year</th>
+            <th style="text-align: left;">Runtime (min)</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for movie in movies %}
+            <tr>
+                <td>{{ movie.name }}</td>
+                <td>{{ movie.genre }}</td>
+                <td>{{ movie.imdb_rating }}</td>
+                <td>{{ movie.year }}</td>
+                <td>{{ movie.runtime }}</td>
+                <td><a href="{% url 'edit_movie' movie.id %}">
+                    <button type="submit">Edit Entry</button>
+                </a></td>
+                <td><a href="{% url 'delete_movie' movie.id %}">
+                    <button type="submit">Delete Entry</button>
+                </a></td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="4">No movies found.</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<br>
+<nav>
+        {% if movies.has_previous %}
+        <a href="
+        ?page=1&search_name={{ name_query }}&
+        sort_by={{ sort_by }}"><button type="submit">First</button></a>
+    
+        <a href="
+        ?page={{ movies.previous_page_number }}&
+        search_name={{ name_query }}&
+        sort_by={{ sort_by }}"><button type="submit">Previous</button></a>
+        
+        {% endif %}
+        
+        <span>Page {{ movies.number }} of 
+        {{ movies.paginator.num_pages }}</span>
+
+
+        {% if movies.has_next %}
+
+        <a href="
+        ?page={{ movies.next_page_number }}&
+        search_name={{ name_query }}&
+        sort_by={{ sort_by }}"><button type="submit">Next</button></a>
+
+        <a href="
+        ?page={{ movies.paginator.num_pages }}&
+        search_name={{ name_query }}&
+        sort_by={{ sort_by }}"><button type="submit">Last</button></a>
+
+        {% endif %}
+</nav>
+
+{% endblock %}

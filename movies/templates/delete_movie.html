@@ -1,0 +1,17 @@
+{% block content %}
+<h1>Movie Database</h1>
+<p>
+    <a href="{% url 'home_page' %}">Home Page</a>
+      |  
+    <a href="{% url 'movie_list' %}">Movie List</a>
+</p>
+<hr>
+
+<h2>Are you sure you want to delete {{ movie.name }}?</h2>
+
+<button type="submit">Yes</button>
+
+<a href="{% url 'movie_list' %}">
+<button type="submit">No</button>
+</a>
+{% endblock %}

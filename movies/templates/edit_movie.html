@@ -1,0 +1,40 @@
+{% block content %}
+<h1>Movie Database</h1>
+<p>
+    <a href="{% url 'home_page' %}">Home Page</a>
+    &nbsp;|&nbsp;
+    <a href="{% url 'movie_list' %}">Movie List</a>
+    &nbsp;|&nbsp;
+    <a href="{% url 'add_movie' %}">Add Movie</a>
+</p>
+<hr>
+
+
+    <h2>Edit Movie</h2>
+    
+    <form method="POST" action="">
+        {% csrf_token %}
+        
+        <label for="{{ form.name.id_for_label }}">Movie Title:</label>
+        {{ form.name }}
+        <br><br>
+    
+        <label for="{{ form.genre.id_for_label }}">Genre:</label>
+        {{ form.genre }}
+        <br><br>
+
+        <label for="{{ form.imdb_rating.id_for_label }}">IMDB Rating:</label>
+        {{ form.imdb_rating }}
+        <br><br>
+
+        <label for="{{ form.year.id_for_label }}">Year:</label>
+        {{ form.year }}
+        <br><br>
+    
+        <label for="{{ form.runtime.id_for_label }}">Runtime (min):</label>
+        {{ form.runtime }}
+        <br><br>
+        
+        <button type"submit">Save Changes</button>
+    </form>
+{% endblock %}
